@@ -1,0 +1,13 @@
+MISS SAM — NUEVA OBRA
+
+Se agrega la obra:
+- Título: La mujer y la gigante dormida
+- Año: 2026
+- Categoría/técnica: Collage digital
+- Descripción: Una mujer contempla la Tierra desde la cima de un rostro gigante dormido, perdido entre nubes y estrellas.
+
+APLICACIÓN
+1. Descomprimí este ZIP.
+2. Copiá las carpetas `src` y `public` dentro de la carpeta raíz del repositorio.
+3. Combiná las carpetas si Windows lo pregunta. No reemplaza archivos existentes; agrega una ficha y una imagen.
+4. Subí los cambios a la rama `main` de GitHub.
