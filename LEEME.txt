@@ -1,34 +1,7 @@
-CORRECCIONES DEL PANEL Y PUBLICACIÓN PROGRAMADA
+CORRECCIÓN DEL TRADUCTOR — MISS SAM
 
-Archivos incluidos (reemplazar en las mismas rutas del repositorio, rama main):
+Reemplazar únicamente: src/layouts/Base.astro
 
-1) public/admin/config.yml
-   En la colección "Visión Alternativa", cambia la etiqueta engañosa
-   "Publicada (visible en el sitio)" por "Habilitada para publicación"
-   y agrega una explicación. Esto afecta a TODOS los artículos de esa
-   colección, no hay que editar uno por uno.
+Esta versión adapta el mecanismo del ejemplo enviado: conserva un menú de idiomas propio y usa el widget oculto de Google Translate por detrás. Los idiomas nativos del sitio (español, inglés y portugués) siguen abriendo sus páginas traducidas propias; los demás idiomas se aplican con Google Translate en la página actual.
 
-   IMPORTANTE:
-   - La casilla activada no significa que el artículo ya esté visible.
-   - Si "Programar publicación" tiene una fecha futura, el artículo
-     permanece oculto hasta esa fecha.
-   - Para publicarlo antes manualmente, hay que dejar vacío
-     "Programar publicación" y guardar el artículo.
-
-2) scripts/publish-scheduled-articles.mjs
-   Reconoce también los archivos de artículos que no tienen el delimitador
-   YAML de cierre, que es el formato encontrado en varios artículos existentes.
-   Cuando llega la fecha programada, limpia publish_at para habilitar la nota.
-
-3) src/site.js
-   Conserva la corrección del aviso de derechos de autor del pie de página
-   en español, inglés y portugués.
-
-No se modifican los artículos ni sus fechas. No se modifica el diseño ni
-otras secciones del panel.
-
-Después de subir los tres archivos:
-- Confirmar los cambios en la rama main.
-- Ir a Actions > Publicar artículos programados y ejecutar Run workflow
-  para procesar cualquier artículo cuya fecha ya haya llegado.
-- Para verificar el despliegue, revisar también la acción de Cloudflare Pages.
+No contiene el proyecto completo ni modifica las obras, imágenes u otros archivos.
