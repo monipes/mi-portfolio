@@ -1,0 +1,13 @@
+CORRECCIÓN PUNTUAL — MISS SAM
+
+Contiene únicamente:
+- src/content/obras/la-mujer-y-la-gigante-dormida.md: incorpora added_at para que la obra aparezca primera, antes de Entre mundos y La puerta entre dos mundos.
+- src/layouts/Base.astro: mejora el selector de traducción para que el proxy use siempre el dominio canónico del sitio, incluso al cambiar de idioma desde una página ya traducida; el enlace Español vuelve al dominio original.
+
+La imagen de La mujer y la gigante dormida NO está incluida porque ya fue subida en el paquete anterior. No reemplaza el resto del proyecto.
+
+Aplicación:
+1. Descomprimir.
+2. Copiar las carpetas src dentro del repositorio, manteniendo las rutas.
+3. Reemplazar únicamente los dos archivos indicados.
+4. Hacer commit en main.

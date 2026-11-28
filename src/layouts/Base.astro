@@ -4,6 +4,7 @@ import Social from '../components/Social.astro';
 import analytics from '../data/analytics.json';
 const { noindex = false, lang, title, desc = '', image = '/icon-512.png', path = '', ld = null, ogType = 'website' } = Astro.props;
 const tr = t[lang]; const origin = Astro.site?.origin ?? '';
+const translateProxyHost = new URL(origin).hostname.replace(/-/g, '--').replace(/\./g, '-');
 const rawMeasurementId = String(analytics.measurement_id || '').trim();
 const gaMeasurementId = /^G-[A-Z0-9]+$/i.test(rawMeasurementId) ? rawMeasurementId : '';
 const nav = [['portfolio','portfolio/'],['exhibitions','exposiciones/'],['shop','tienda/'],['contact','contacto/']];
@@ -240,11 +241,11 @@ const full = title.includes(site.name) ? title : `${title} — ${site.name}`;
     <a href={`/${lang}/acerca-de/`} aria-current={path.startsWith('acerca-de') ? 'page' : undefined}>{tr.about}</a>
     <a href={`/${lang}/contacto/`} aria-current={path.startsWith('contacto') ? 'page' : undefined}>{tr.contact}</a>
   </nav>
-  <div class="tools">
+  <div class="tools" data-translate-host={translateProxyHost}>
     <button id="s" class="ic" aria-label={tr.search}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <details class="dd lg"><summary class="ic" aria-label={tr.lang}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{lang.toUpperCase()}</span></summary>
       <div class="panel">
-        <a href={`/es/${path}`} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
+        <a href={`${origin}/es/${path}`} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
         <select id="gt" aria-label={tr.other}><option value="">{tr.other}…</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="zh-CN">中文</option><option value="ru">Русский</option><option value="ar">العربية</option></select>
       </div></details>
     <button id="th" class="ic" aria-label={tr.theme}>◐</button>
@@ -266,7 +267,8 @@ const full = title.includes(site.name) ? title : `${title} — ${site.name}`;
 <script is:inline>
   var d=document;
   d.getElementById('th').onclick=function(){var n=d.documentElement.dataset.theme==='dark'?'light':'dark';d.documentElement.dataset.theme=n;try{sessionStorage.setItem('theme',n)}catch(e){}};
-  d.getElementById('gt').onchange=function(e){var l=e.target.value;if(!l)return;var h=location.hostname.replace(/-/g,'--').replace(/\./g,'-');location.href='https://'+h+'.translate.goog'+location.pathname+'?_x_tr_sl=auto&_x_tr_tl='+encodeURIComponent(l)+'&_x_tr_hl='+encodeURIComponent(l)};
+  var proxyHost=d.querySelector('.tools').dataset.translateHost;
+  d.getElementById('gt').onchange=function(e){var l=e.target.value;if(!l)return;location.href='https://'+proxyHost+'.translate.goog'+location.pathname+'?_x_tr_sl=auto&_x_tr_tl='+encodeURIComponent(l)+'&_x_tr_hl='+encodeURIComponent(l)};
   var loaded=false;d.getElementById('s').onclick=function(){d.getElementById('sd').showModal();if(loaded)return;loaded=true;var c=d.createElement('link');c.rel='stylesheet';c.href='/pagefind/pagefind-ui.css';d.head.appendChild(c);var s=d.createElement('script');s.src='/pagefind/pagefind-ui.js';s.onload=function(){new PagefindUI({element:'#search',showImages:false,autofocus:true})};d.head.appendChild(s)};
   d.getElementById('sx').onclick=function(){d.getElementById('sd').close()};
   d.getElementById('sd').addEventListener('click',function(e){if(e.target===this)this.close()});
