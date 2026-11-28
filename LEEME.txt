@@ -1,7 +1,11 @@
 CORRECCIÓN DEL TRADUCTOR — MISS SAM
 
-Reemplazar únicamente: src/layouts/Base.astro
+Contiene únicamente el archivo que hay que reemplazar:
+src/layouts/Base.astro
 
-Esta versión adapta el mecanismo del ejemplo enviado: conserva un menú de idiomas propio y usa el widget oculto de Google Translate por detrás. Los idiomas nativos del sitio (español, inglés y portugués) siguen abriendo sus páginas traducidas propias; los demás idiomas se aplican con Google Translate en la página actual.
+Instrucciones:
+1. Descomprimí este ZIP.
+2. En tu repositorio, reemplazá src/layouts/Base.astro por el archivo incluido.
+3. Hacé commit en la rama main y esperá el despliegue de Cloudflare Pages.
 
-No contiene el proyecto completo ni modifica las obras, imágenes u otros archivos.
+No contiene el proyecto completo ni modifica obras, imágenes o textos.

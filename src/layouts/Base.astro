@@ -93,7 +93,7 @@ const full = title.includes(site.name) ? title : `${title} — ${site.name}`;
     .tools .ic,.tools summary.ic{display:inline-flex;align-items:center;gap:.35rem;background:none;color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:.35rem .6rem;font:inherit;font-size:.85rem;cursor:pointer}
     .tools .panel select{background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:.4rem;font:inherit}
     /* Widget técnico de Google: queda fuera de la vista; el visitante usa nuestro menú. */
-    #google_translate_element.google-translate-oculto{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+    #google_translate_element.google-translate-oculto{position:fixed!important;left:-10000px!important;top:0!important;width:220px!important;height:60px!important;overflow:visible!important;opacity:0!important;pointer-events:auto!important}
     iframe.goog-te-banner-frame,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important;visibility:hidden!important}
     html body{top:0!important;margin-top:0!important}
     .burger{display:none!important}
@@ -283,34 +283,89 @@ const full = title.includes(site.name) ? title : `${title} — ${site.name}`;
 </footer>
 <button id="up" aria-label={tr.top} title={tr.top}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <dialog id="sd"><button class="x" id="sx" aria-label={tr.close} title={tr.close}>✕</button><div id="search"></div></dialog>
-<div id="google_translate_element" class="google-translate-oculto" aria-hidden="true"></div>
+<div id="google_translate_element" class="google-translate-oculto"></div>
 <script is:inline>
   var d=document;
   var languageMenu=d.getElementById('language-menu');
   var googleTranslateSource=(languageMenu&&languageMenu.dataset.sourceLanguage)||'es';
   if(googleTranslateSource==='pt-BR')googleTranslateSource='pt';
+  var googleTranslateLanguages='en,pt,fr,it,de,th,ko,ja,zh-CN,ru,ar';
+  var googleTranslateWidgetReady=false;
 
-  // Google Translate funciona detrás del selector propio, como en el ejemplo de referencia.
+  function readGoogleTranslateTarget(){
+    var match=d.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    if(!match)return '';
+    try{
+      var value=decodeURIComponent(match[1]);
+      var parts=value.split('/');
+      return parts.length>=3?parts[2]:'';
+    }catch(e){return '';}
+  }
+
+  function applyGoogleLanguage(code, callback){
+    var attempts=0;
+    function attempt(){
+      var combo=d.querySelector('.goog-te-combo');
+      if(combo){
+        // Usamos el mismo selector interno y el mismo evento que en el sitio de referencia.
+        combo.value=code;
+        combo.dispatchEvent(new Event('change'));
+        hideGoogleTranslateBanner();
+        if(callback)callback(true);
+        return;
+      }
+      attempts++;
+      if(attempts<40){setTimeout(attempt,200);return;}
+      if(callback)callback(false);
+    }
+    attempt();
+  }
+
   window.googleTranslateElementInit=function(){
-    if(!window.google||!google.translate||!google.translate.TranslateElement)return;
-    new google.translate.TranslateElement({
-      pageLanguage:googleTranslateSource,
-      includedLanguages:'en,pt,fr,it,de,th,ko,ja,zh-CN,ru,ar',
-      autoDisplay:false
-    },'google_translate_element');
+    function initialize(attempts){
+      if(!window.google||!window.google.translate||!window.google.translate.TranslateElement){
+        if(attempts<20){setTimeout(function(){initialize(attempts+1)},250);}
+        return;
+      }
+      if(googleTranslateWidgetReady)return;
+      googleTranslateWidgetReady=true;
+      new window.google.translate.TranslateElement({
+        pageLanguage:googleTranslateSource,
+        includedLanguages:googleTranslateLanguages,
+        autoDisplay:false
+      },'google_translate_element');
+      // Si quedó una elección guardada, volver a aplicarla cuando Google cree su selector.
+      var savedTarget=readGoogleTranslateTarget();
+      if(savedTarget)setTimeout(function(){applyGoogleLanguage(savedTarget)},500);
+    }
+    initialize(0);
   };
 
   function clearGoogleTranslateCookie(){
     var expired='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;';
     d.cookie=expired;
-    d.cookie=expired+' domain=.'+location.hostname+';';
-    try{sessionStorage.removeItem('gl-gt-fallback')}catch(e){}
+    d.cookie=expired+' domain='+location.hostname+';';
+    var pieces=location.hostname.split('.');
+    if(pieces.length>2){
+      var rootDomain=pieces.slice(-2).join('.');
+      d.cookie=expired+' domain=.'+rootDomain+';';
+    }else{
+      d.cookie=expired+' domain=.'+location.hostname+';';
+    }
+    try{sessionStorage.removeItem('misssam-gt-target')}catch(e){}
   }
+
   function setGoogleTranslateCookie(target){
     var value='/'+googleTranslateSource+'/'+target;
     d.cookie='googtrans='+value+'; path=/; SameSite=Lax';
     d.cookie='googtrans='+value+'; path=/; domain=.'+location.hostname+'; SameSite=Lax';
+    var pieces=location.hostname.split('.');
+    if(pieces.length>2){
+      var rootDomain=pieces.slice(-2).join('.');
+      d.cookie='googtrans='+value+'; path=/; domain=.'+rootDomain+'; SameSite=Lax';
+    }
   }
+
   function hideGoogleTranslateBanner(){
     var attempts=0;
     var timer=setInterval(function(){
@@ -323,38 +378,40 @@ const full = title.includes(site.name) ? title : `${title} — ${site.name}`;
       if(attempts>=16)clearInterval(timer);
     },200);
   }
+
   function selectGoogleLanguage(code){
-    var attempts=0;
-    function apply(){
-      var combo=d.querySelector('.goog-te-combo');
-      if(!combo){
-        attempts++;
-        if(attempts<25){setTimeout(apply,200);return;}
-        // Respaldo: la cookie permite que Google aplique el idioma al cargar.
-        try{
-          if(sessionStorage.getItem('gl-gt-fallback')===code)return;
-          sessionStorage.setItem('gl-gt-fallback',code);
-        }catch(e){}
-        setGoogleTranslateCookie(code);
-        location.reload();
+    applyGoogleLanguage(code,function(applied){
+      if(applied){
+        try{sessionStorage.removeItem('misssam-gt-target')}catch(e){}
         return;
       }
-      combo.value=code;
-      combo.dispatchEvent(new Event('change',{bubbles:true}));
-      hideGoogleTranslateBanner();
-    }
-    apply();
+      // Respaldo de Google Translate: guardar la combinación idioma-origen/destino.
+      try{
+        sessionStorage.setItem('misssam-gt-target',code);
+      }catch(e){}
+      setGoogleTranslateCookie(code);
+      location.reload();
+    });
   }
+
   if(languageMenu){
     languageMenu.querySelectorAll('button[data-lang]').forEach(function(button){
       button.addEventListener('click',function(){
         var code=button.getAttribute('data-lang');
         languageMenu.open=false;
-        if(code==='es'||code==='en'||code==='pt'){
+        if(code==='es'){
           clearGoogleTranslateCookie();
           var section=(languageMenu.dataset.path||'').replace(/^\/+|\/+$/g,'');
-          var destination='/'+code+'/'+(section?section+'/':'');
-          location.assign(destination+location.search+location.hash);
+          var destination='/es/'+(section?section+'/':'');
+          if(googleTranslateSource==='es')location.reload();
+          else location.assign(destination+location.search+location.hash);
+          return;
+        }
+        if(code==='en'||code==='pt'){
+          clearGoogleTranslateCookie();
+          var nativeSection=(languageMenu.dataset.path||'').replace(/^\/+|\/+$/g,'');
+          var nativeDestination='/'+code+'/'+(nativeSection?nativeSection+'/':'');
+          location.assign(nativeDestination+location.search+location.hash);
           return;
         }
         selectGoogleLanguage(code);
@@ -377,5 +434,6 @@ const full = title.includes(site.name) ? title : `${title} — ${site.name}`;
   d.addEventListener('click',function(e){d.querySelectorAll('details.dd[open]').forEach(function(x){if(!x.contains(e.target))x.open=false})});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')d.querySelectorAll('details.dd[open]').forEach(function(x){x.open=false})});
 </script>
+
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body></html>
