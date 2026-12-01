@@ -1,29 +1,23 @@
-CORRECCIÓN MISS SAM — TRADUCTOR Y DESCRIPCIONES
+MISS SAM — NUEVAS OBRAS (SOLO ARCHIVOS NUEVOS)
 
-Reemplazar/agregar únicamente los archivos incluidos, conservando estas rutas dentro del proyecto:
+Este paquete agrega tres obras sin incluir ni reemplazar el resto del proyecto.
 
-- src/layouts/Base.astro
-- src/content/obras/globolandia.md
-- src/content/obras/travesia-celestial.md
-- src/content/obras/el-reflejo-del-apocalipsis.md
-- src/content/obras/el-ave-me-salvo.md
-- src/content/obras/una-idea-entre-mis-manos.md
-- src/content/obras/cabeza-social.md
-- src/content/obras/esperando-en-flor-de-piedra.md
-- src/content/obras/descubriendo-un-pequeno-habitat.md
+COLLAGE DIGITAL
+1) Un pequeño salto entre las nubes — 2026
+2) Una mirada al otro lado — 2026
 
-CAMBIO DEL TRADUCTOR
-- Todos los idiomas del menú pasan por el mismo widget de Google Translate.
-- El idioma de origen queda fijado en español, porque las fichas y el contenido visual del portfolio tienen el español como texto fuente.
-- English y Português ya no saltan a las rutas parciales /en/ y /pt/ al seleccionarlos desde el menú.
-- Si se selecciona un idioma desde una ruta /en/ o /pt/, primero vuelve a la ruta equivalente /es/ y luego aplica la traducción.
-- Se conserva el menú propio y se oculta la barra superior de Google.
+AI MOTION
+1) Una llamada al silencio — 2026
 
-DESCRIPCIONES
-Se completan las descripciones en español, inglés y portugués de las ocho obras indicadas. Los textos se redactaron a partir de las imágenes y de los textos alternativos existentes en sus fichas.
+RUTAS
+- src/content/obras/: fichas de las dos obras de collage digital.
+- src/content/ai-motion/: ficha del video de AI Motion.
+- public/uploads/: imágenes originales, video y portada extraída del video.
 
-LÍMITE IMPORTANTE
-Google Translate puede traducir el texto HTML visible de la página (títulos, nombres de obras, descripciones, navegación y demás texto). No puede modificar palabras que estén integradas dentro de una imagen JPG/PNG o dentro de un video; esos textos forman parte de la imagen/video, no del texto de la página.
+ORDEN
+El sitio ordena las obras por added_at, de más reciente a más antigua. Las fechas de incorporación dejan las dos nuevas obras de collage por delante de las ya incorporadas (La mujer y la gigante dormida, Entre mundos y La puerta entre dos mundos). En AI Motion, Una llamada al silencio queda delante de El visitante inesperado y las obras anteriores.
 
-PRUEBA
-Después de subir a main y esperar el despliegue, probar desde una página /es/: Italiano, Francés, Alemán, Tailandés, Coreano, Japonés, Chino, Ruso y Árabe, además de Inglés y Portugués. Verificar que cambien título, descripción, navegación y ficha completa. Si Google bloquea el widget desde el navegador/red, el sitio no puede garantizar la traducción; en ese caso habría que usar traducciones estáticas propias o un servicio/API con credenciales.
+MINIATURAS
+El proyecto genera automáticamente las versiones thumb y large durante npm run build mediante scripts/thumbs.mjs. No hace falta crear ni subir miniaturas manualmente.
+
+No se incluyeron archivos del traductor, del panel, ni obras anteriores. Copiar el contenido de este ZIP en la raíz del repositorio y combinar las carpetas, sin borrar los archivos existentes.
