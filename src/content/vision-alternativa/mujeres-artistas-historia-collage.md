@@ -1,6 +1,6 @@
 ---
 published: true
-publish_at: "2026-12-01T20:00:00-03:00"
+publish_at: ""
 date: 2026-12-01
 title_es: "Mujeres artistas que transformaron la historia del collage"
 title_en: ""
