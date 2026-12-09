@@ -1,6 +1,6 @@
 ---
 published: true
-publish_at: "2026-12-08T20:00:00-03:00"
+publish_at: ""
 date: 2026-12-08
 title_es: "El movimiento como una nueva dimensión del collage"
 title_en: ""
