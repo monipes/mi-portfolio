@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { img } from '../../lib/data.js';
+import studio from '../../data/collagesam-studio.json';
+
+export function getStaticPaths() {
+  return ['es', 'en', 'pt'].map(lang => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const text = (key) => studio[`${key}_${lang}`] || studio[`${key}_es`] || '';
+const title = text('title');
+const subtitle = text('subtitle');
+const description = text('description');
+const creator = text('creator');
+const access = text('access');
+const button = text('button');
+const comingSoon = text('coming_soon');
+const hasImage = Boolean(studio.image);
+const imageSrc = hasImage ? img(studio.image) : '';
+const imageAlt = studio.image_alt_es || title;
+const ready = studio.available === true && /^https?:\/\//i.test(String(studio.studio_url || '').trim());
+const seoDescription = description.replace(/\s+/g, ' ').trim().slice(0, 158);
+---
+<Base lang={lang} title={title} desc={seoDescription} path="collagesam-studio/" image={hasImage ? imageSrc : undefined}>
+  <div class="wrap studio-page">
+    <div class:list={['studio-layout', { 'with-image': hasImage }]}>
+      <section class="studio-copy">
+        <p class="studio-eyebrow">MISS SAM · EDITOR ONLINE</p>
+        <h1 class="pt">{title}</h1>
+        <h2 class="studio-subtitle">{subtitle}</h2>
+        <p class="studio-description">{description}</p>
+        <p class="studio-creator">{creator}</p>
+        <p class="studio-access">{access}</p>
+        {ready
+          ? <a class="btn studio-button" href={studio.studio_url} target="_blank" rel="noopener noreferrer">{button}</a>
+          : <span class="btn studio-button is-disabled" aria-disabled="true">{button}</span>}
+        {!ready && <p class="studio-coming">{comingSoon}</p>}
+      </section>
+      {hasImage && <figure class="studio-image art frame"><img src={imageSrc} alt={imageAlt} loading="lazy" draggable="false" /></figure>}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .studio-page{padding:clamp(2.5rem,7vw,6rem) 0 3rem}
+  .studio-layout{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:2.5rem;align-items:center}
+  .studio-layout.with-image{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}
+  .studio-copy{max-width:760px}
+  .studio-eyebrow{margin:0 0 1rem;color:var(--acc);font-size:.82rem;font-weight:500;letter-spacing:.12em}
+  .studio-copy h1{font-size:clamp(2.25rem,5vw,4.4rem);line-height:1.04;overflow-wrap:anywhere}
+  .studio-subtitle{font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:500;margin:1.3rem 0 1.1rem}
+  .studio-description{white-space:pre-line;line-height:1.8;font-size:1.06rem;max-width:66ch}
+  .studio-creator{font-weight:500;margin:1.5rem 0 .35rem}
+  .studio-access{color:var(--mut);font-size:.95rem;margin:.3rem 0 1.5rem}
+  .studio-button{cursor:default}
+  .studio-button.is-disabled{opacity:.72;pointer-events:none}
+  .studio-coming{margin:.85rem 0 0;color:var(--acc);font-size:.88rem;letter-spacing:.12em;font-weight:800}
+  .studio-image{margin:0;padding:1rem}
+  .studio-image img{width:100%;height:auto;display:block}
+  @media(max-width:820px){.studio-layout.with-image{grid-template-columns:1fr}.studio-image{max-width:440px;margin:0 auto;order:-1}.studio-copy h1{font-size:clamp(2rem,9vw,3.2rem)}}
+</style>

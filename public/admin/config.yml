@@ -550,3 +550,105 @@ collections:
         label: Texto visible de WhatsApp
         widget: string
         required: false
+- name: collage_sam_studio
+  label: CollageSam Studio V.01
+  files:
+  - name: settings
+    label: Presentación del editor online
+    file: src/data/collagesam-studio.json
+    fields:
+    - name: title_es
+      label: Título (ES)
+      widget: string
+    - name: title_en
+      label: Título (EN)
+      widget: string
+      required: false
+    - name: title_pt
+      label: Título (PT)
+      widget: string
+      required: false
+    - name: subtitle_es
+      label: Subtítulo (ES)
+      widget: string
+    - name: subtitle_en
+      label: Subtítulo (EN)
+      widget: string
+      required: false
+    - name: subtitle_pt
+      label: Subtítulo (PT)
+      widget: string
+      required: false
+    - name: description_es
+      label: Descripción (ES)
+      widget: text
+    - name: description_en
+      label: Descripción (EN)
+      widget: text
+      required: false
+    - name: description_pt
+      label: Descripción (PT)
+      widget: text
+      required: false
+    - name: creator_es
+      label: Crédito / autoría (ES)
+      widget: string
+    - name: creator_en
+      label: Crédito / autoría (EN)
+      widget: string
+      required: false
+    - name: creator_pt
+      label: Crédito / autoría (PT)
+      widget: string
+      required: false
+    - name: access_es
+      label: Información de acceso (ES)
+      widget: string
+    - name: access_en
+      label: Información de acceso (EN)
+      widget: string
+      required: false
+    - name: access_pt
+      label: Información de acceso (PT)
+      widget: string
+      required: false
+    - name: button_es
+      label: Texto del botón (ES)
+      widget: string
+    - name: button_en
+      label: Texto del botón (EN)
+      widget: string
+      required: false
+    - name: button_pt
+      label: Texto del botón (PT)
+      widget: string
+      required: false
+    - name: coming_soon_es
+      label: Aviso "Muy pronto" (ES)
+      widget: string
+    - name: coming_soon_en
+      label: Aviso "Muy pronto" (EN)
+      widget: string
+      required: false
+    - name: coming_soon_pt
+      label: Aviso "Muy pronto" (PT)
+      widget: string
+      required: false
+    - name: image
+      label: Imagen de presentación (opcional)
+      widget: image
+      required: false
+    - name: image_alt_es
+      label: Descripción de la imagen (ES)
+      widget: string
+      required: false
+    - name: available
+      label: ¿El editor ya está disponible?
+      widget: boolean
+      default: false
+      hint: Dejalo desactivado hasta que el editor esté publicado y listo para usar.
+    - name: studio_url
+      label: Enlace del editor online
+      widget: string
+      required: false
+      hint: Completalo cuando publiques CollageSam Studio. El botón seguirá desactivado mientras "¿El editor ya está disponible?" esté apagado.

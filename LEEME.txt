@@ -1,23 +1,24 @@
-MISS SAM — NUEVAS OBRAS (SOLO ARCHIVOS NUEVOS)
+CORRECCIONES MISS SAM — COLLAGESAM STUDIO + OBRAS NUEVAS
 
-Este paquete agrega tres obras sin incluir ni reemplazar el resto del proyecto.
+Contenido del paquete:
 
-COLLAGE DIGITAL
-1) Un pequeño salto entre las nubes — 2026
-2) Una mirada al otro lado — 2026
+1) Nueva sección CollageSam Studio V.01
+- Agrega el enlace al menú, entre Tienda y Acerca de.
+- Crea la página /es/collagesam-studio/, /en/collagesam-studio/ y /pt/collagesam-studio/.
+- Agrega el archivo de contenido editable en src/data/collagesam-studio.json.
+- Agrega una colección al panel administrador para editar los textos en español, inglés y portugués, subir/cambiar una imagen y, cuando esté listo, activar el enlace.
+- El botón queda desactivado y muestra MUY PRONTO mientras available=false o no haya una URL https:// válida.
+- Cuando publiques el editor, desde el panel completá studio_url y activá available.
 
-AI MOTION
-1) Una llamada al silencio — 2026
+2) Obras nuevas
+- Collage digital: El pequeño navegante (2026).
+- Collage digital: Una cita con lo desconocido (2026).
+- AI Motion: La pesca imposible (2026), con video original y portada extraída del propio video.
 
-RUTAS
-- src/content/obras/: fichas de las dos obras de collage digital.
-- src/content/ai-motion/: ficha del video de AI Motion.
-- public/uploads/: imágenes originales, video y portada extraída del video.
-
-ORDEN
-El sitio ordena las obras por added_at, de más reciente a más antigua. Las fechas de incorporación dejan las dos nuevas obras de collage por delante de las ya incorporadas (La mujer y la gigante dormida, Entre mundos y La puerta entre dos mundos). En AI Motion, Una llamada al silencio queda delante de El visitante inesperado y las obras anteriores.
-
-MINIATURAS
-El proyecto genera automáticamente las versiones thumb y large durante npm run build mediante scripts/thumbs.mjs. No hace falta crear ni subir miniaturas manualmente.
-
-No se incluyeron archivos del traductor, del panel, ni obras anteriores. Copiar el contenido de este ZIP en la raíz del repositorio y combinar las carpetas, sin borrar los archivos existentes.
+IMPORTANTE:
+- Copiá el contenido de las carpetas public y src dentro de la raíz del repositorio, combinando carpetas.
+- Reemplazá los dos archivos existentes:
+  * public/admin/config.yml
+  * src/layouts/Base.astro
+- El config.yml parte de la versión que ya incluye los campos de TikTok y la configuración de tienda. No uses el config.yml original anterior.
+- No se modifican los archivos de obras ya existentes ni el traductor original. La única modificación de Base.astro es agregar el enlace nuevo del menú.
