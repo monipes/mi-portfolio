@@ -1,24 +1,20 @@
-CORRECCIONES MISS SAM — COLLAGESAM STUDIO + OBRAS NUEVAS
+CORRECCIONES MISS SAM — ORDEN, TEXTO Y PUBLICACIÓN
 
-Contenido del paquete:
+Este paquete contiene solamente cinco archivos modificados.
 
-1) Nueva sección CollageSam Studio V.01
-- Agrega el enlace al menú, entre Tienda y Acerca de.
-- Crea la página /es/collagesam-studio/, /en/collagesam-studio/ y /pt/collagesam-studio/.
-- Agrega el archivo de contenido editable en src/data/collagesam-studio.json.
-- Agrega una colección al panel administrador para editar los textos en español, inglés y portugués, subir/cambiar una imagen y, cuando esté listo, activar el enlace.
-- El botón queda desactivado y muestra MUY PRONTO mientras available=false o no haya una URL https:// válida.
-- Cuando publiques el editor, desde el panel completá studio_url y activá available.
+1) Orden de Collage digital
+- Una cita con lo desconocido: order 1 (aparece primero).
+- El pequeño navegante: order 2 (aparece después).
+- Ambas fichas conservan imágenes, títulos, descripciones, año y técnica.
 
-2) Obras nuevas
-- Collage digital: El pequeño navegante (2026).
-- Collage digital: Una cita con lo desconocido (2026).
-- AI Motion: La pesca imposible (2026), con video original y portada extraída del propio video.
+2) Alineación del texto
+- Las descripciones de las fichas de obras quedan justificadas.
+- La descripción de CollageSam Studio V.01 queda justificada.
+- No se cambia la alineación de otras secciones.
 
-IMPORTANTE:
-- Copiá el contenido de las carpetas public y src dentro de la raíz del repositorio, combinando carpetas.
-- Reemplazá los dos archivos existentes:
-  * public/admin/config.yml
-  * src/layouts/Base.astro
-- El config.yml parte de la versión que ya incluye los campos de TikTok y la configuración de tienda. No uses el config.yml original anterior.
-- No se modifican los archivos de obras ya existentes ni el traductor original. La única modificación de Base.astro es agregar el enlace nuevo del menú.
+3) Artículo de Visión Alternativa
+- Mujeres artistas que transformaron la historia del collage conserva published: true y su fecha editorial 2026-12-01.
+- Se borra solamente publish_at, para quitar la espera programada y dejarlo habilitado para aparecer ahora.
+- Se conserva íntegro el título, imagen y texto del artículo.
+
+Para aplicar: descomprimir en la raíz del repositorio y combinar las carpetas src. Los cinco archivos reemplazan sus equivalentes. Luego hacer commit en main.
