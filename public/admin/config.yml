@@ -128,13 +128,11 @@ collections:
     widget: string
     required: false
   - name: video_file
-    label: Archivo de video MP4
-    máx ~20MB): null
+    label: Archivo de video MP4 (máx. ~20 MB)
     widget: file
     required: false
   - name: buy_url
-    label: Enlace de compra (si corresponde)
-    un solo botón): null
+    label: Enlace de compra (si corresponde; un solo botón)
     widget: string
     required: false
   - name: editions

@@ -1,0 +1,16 @@
+CORRECCION VISUAL DE MISS SAM
+
+Este paquete contiene solamente los archivos modificados para:
+- corregir el espaciado de los títulos de los artículos de Visión Alternativa (alineación normal, sin justificar títulos);
+- justificar los párrafos de los artículos y sus bajadas;
+- justificar la biografía de Acerca de;
+- limpiar dos etiquetas con líneas sobrantes en la configuración del panel administrador.
+
+ARCHIVOS A REEMPLAZAR (respetando las rutas desde la raíz del repositorio):
+1. src/pages/[lang]/vision-alternativa/[slug].astro
+2. src/pages/[lang]/vision-alternativa/index.astro
+3. src/pages/[lang]/acerca-de.astro
+4. public/admin/config.yml
+
+No contiene ni modifica artículos, obras, imágenes, el traductor ni CollageSam Studio.
+Descomprimir y combinar las carpetas con las existentes. Luego guardar los cambios en la rama main.
