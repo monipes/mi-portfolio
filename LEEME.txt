@@ -1,20 +1,28 @@
-CORRECCIONES MISS SAM — ORDEN, TEXTO Y PUBLICACIÓN
+CORRECCIONES NUEVAS MISS SAM — 14/12/2026
 
-Este paquete contiene solamente cinco archivos modificados.
+Este paquete contiene únicamente tres obras nuevas y sus recursos.
 
-1) Orden de Collage digital
-- Una cita con lo desconocido: order 1 (aparece primero).
-- El pequeño navegante: order 2 (aparece después).
-- Ambas fichas conservan imágenes, títulos, descripciones, año y técnica.
+1) Collage digital:
+   - El universo detrás del velo (2026)
+   - La caída luminosa (2026)
 
-2) Alineación del texto
-- Las descripciones de las fichas de obras quedan justificadas.
-- La descripción de CollageSam Studio V.01 queda justificada.
-- No se cambia la alineación de otras secciones.
+2) AI Motion:
+   - Me llevo una nube (2026), con el MP4 original y una portada extraída del propio video.
 
-3) Artículo de Visión Alternativa
-- Mujeres artistas que transformaron la historia del collage conserva published: true y su fecha editorial 2026-12-01.
-- Se borra solamente publish_at, para quitar la espera programada y dejarlo habilitado para aparecer ahora.
-- Se conserva íntegro el título, imagen y texto del artículo.
+Orden previsto en Collage digital:
+   1. El universo detrás del velo
+   2. La caída luminosa
+   3. Una cita con lo desconocido (ya existente)
+   4. El pequeño navegante (ya existente)
 
-Para aplicar: descomprimir en la raíz del repositorio y combinar las carpetas src. Los cinco archivos reemplazan sus equivalentes. Luego hacer commit en main.
+Orden previsto en AI Motion:
+   1. Me llevo una nube
+   2. La pesca imposible (ya existente)
+
+Instrucciones:
+- Descomprimí el ZIP en tu computadora.
+- Copiá las carpetas src y public dentro de la carpeta principal del repositorio.
+- Combiná carpetas y agregá los archivos nuevos; no hace falta reemplazar archivos existentes.
+- Subí los cambios a la rama main.
+
+No contiene cambios al traductor, al administrador ni a otras obras.
