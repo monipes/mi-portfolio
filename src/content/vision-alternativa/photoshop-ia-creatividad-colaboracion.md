@@ -1,6 +1,6 @@
 ---
 published: true
-publish_at: "2026-12-15T20:00:00-03:00"
+publish_at: ""
 date: 2026-12-15
 title_es: "Photoshop, inteligencia artificial y creatividad: ¿competencia o colaboración?"
 title_en: ""
