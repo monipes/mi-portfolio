@@ -1,28 +1,33 @@
-CORRECCIONES NUEVAS MISS SAM — 14/12/2026
+CORRECCIONES MISS SAM — 20/12/2026
 
-Este paquete contiene únicamente tres obras nuevas y sus recursos.
+Contenido de este paquete:
+- 3 fichas nuevas para Collage digital:
+  1. Mundo herido
+  2. En la palma de un sueño
+  3. El mar que lleva dentro
+- 1 ficha nueva para AI Motion:
+  1. Un baño de nube
+- 3 imágenes originales en formato WebP
+- 1 video MP4 original
+- 1 portada JPG extraída del video
 
-1) Collage digital:
-   - El universo detrás del velo (2026)
-   - La caída luminosa (2026)
+PARA SUBIR:
+1. Descomprimí el ZIP.
+2. Copiá las carpetas src y public dentro de la raíz del repositorio.
+3. Elegí combinar carpetas. No reemplaces carpetas completas.
+4. Confirmá que se agreguen solamente los archivos de este paquete.
+5. Hacé commit en la rama main.
 
-2) AI Motion:
-   - Me llevo una nube (2026), con el MP4 original y una portada extraída del propio video.
+ORDEN:
+Collage digital:
+1. Mundo herido
+2. En la palma de un sueño
+3. El mar que lleva dentro
+Luego siguen las obras anteriores.
 
-Orden previsto en Collage digital:
-   1. El universo detrás del velo
-   2. La caída luminosa
-   3. Una cita con lo desconocido (ya existente)
-   4. El pequeño navegante (ya existente)
+AI Motion:
+1. Un baño de nube
+Luego siguen las obras anteriores.
 
-Orden previsto en AI Motion:
-   1. Me llevo una nube
-   2. La pesca imposible (ya existente)
-
-Instrucciones:
-- Descomprimí el ZIP en tu computadora.
-- Copiá las carpetas src y public dentro de la carpeta principal del repositorio.
-- Combiná carpetas y agregá los archivos nuevos; no hace falta reemplazar archivos existentes.
-- Subí los cambios a la rama main.
-
-No contiene cambios al traductor, al administrador ni a otras obras.
+El orden se controla con added_at y order. Las fichas nuevas tienen fecha de incorporación 20/12/2026 y order 0, 1 y 2 (collage) / 0 (AI Motion).
+Este paquete no reemplaza fichas ni archivos anteriores.
