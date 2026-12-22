@@ -1,6 +1,6 @@
 ---
 published: true
-publish_at: "2026-12-22T20:00:00-03:00"
+publish_at: ""
 date: 2026-12-22
 title_es: "La nostalgia visual: por qué volvemos a las imágenes del pasado"
 title_en: ""
