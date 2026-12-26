@@ -1,33 +1,16 @@
-CORRECCIONES MISS SAM — 20/12/2026
+MISS SAM — DOS NUEVAS OBRAS
 
-Contenido de este paquete:
-- 3 fichas nuevas para Collage digital:
-  1. Mundo herido
-  2. En la palma de un sueño
-  3. El mar que lleva dentro
-- 1 ficha nueva para AI Motion:
-  1. Un baño de nube
-- 3 imágenes originales en formato WebP
-- 1 video MP4 original
-- 1 portada JPG extraída del video
+Incluye solamente dos fichas y sus imágenes:
 
-PARA SUBIR:
-1. Descomprimí el ZIP.
-2. Copiá las carpetas src y public dentro de la raíz del repositorio.
-3. Elegí combinar carpetas. No reemplaces carpetas completas.
-4. Confirmá que se agreguen solamente los archivos de este paquete.
-5. Hacé commit en la rama main.
+1. La ciudad que duerme bajo el mar — 2026 — Collage digital
+2. La captura imposible — 2026 — Collage digital
 
-ORDEN:
-Collage digital:
-1. Mundo herido
-2. En la palma de un sueño
-3. El mar que lleva dentro
-Luego siguen las obras anteriores.
+Las dos obras llevan la misma fecha de incorporación y orden 0 y 1 para que aparezcan en ese orden. Al ser las incorporaciones más recientes, deben quedar antes de las obras ya publicadas.
 
-AI Motion:
-1. Un baño de nube
-Luego siguen las obras anteriores.
+Para instalar:
+- Descomprimí el ZIP.
+- Copiá las carpetas src y public dentro de la raíz del repositorio.
+- Combiná las carpetas cuando el sistema lo pregunte.
+- Subí los cambios a la rama main.
 
-El orden se controla con added_at y order. Las fichas nuevas tienen fecha de incorporación 20/12/2026 y order 0, 1 y 2 (collage) / 0 (AI Motion).
-Este paquete no reemplaza fichas ni archivos anteriores.
+Este paquete no contiene ni modifica obras anteriores, archivos del traductor ni el panel administrador.
