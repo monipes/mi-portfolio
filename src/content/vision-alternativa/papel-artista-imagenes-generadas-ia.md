@@ -1,6 +1,6 @@
 ---
 published: true
-publish_at: "2026-12-29T20:00:00-03:00"
+publish_at: ""
 date: 2026-12-29
 title_es: "El papel del artista en tiempos de imágenes generadas por IA"
 title_en: ""
